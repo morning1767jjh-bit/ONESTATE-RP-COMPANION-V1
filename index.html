@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<title>OneState RP Companion</title>
+<style>
+:root{--bg:#071426;--panel:#10233c;--panel2:#142b48;--line:#24415f;--txt:#eef5ff;--muted:#9eb2ca;--blue:#45a3ff;--cyan:#4de0e0;--good:#4bd39b;--warn:#ffca68;--bad:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#06101f,#0b1d35 55%,#081526);color:var(--txt);font:15px system-ui,-apple-system,"Noto Sans Thai",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#071426ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:1.5px}
+.status{font-size:11px;color:var(--good);border:1px solid #28634f;padding:5px 9px;border-radius:99px}
+main{max-width:980px;margin:auto;padding:16px 14px 90px}.hero{padding:19px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(130deg,#16365b,#10233c 65%);box-shadow:0 12px 35px #0003}
+.hero h1{margin:0 0 5px;font-size:24px}.hero p{margin:0;color:#c0d3e8;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.stat{background:#0d2037;border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{font-size:21px;display:block}.stat span{color:var(--muted);font-size:11px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;scrollbar-width:none}nav button{white-space:nowrap}
+button,.btn{border:1px solid var(--line);background:#142b48;color:var(--txt);border-radius:11px;padding:10px 13px;font:inherit;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:linear-gradient(120deg,#1675c9,#2256a9);border-color:#438fe1}button.danger{background:#482432;border-color:#7b394b}button.active{background:#1c5b91;border-color:#55b4ff}
+section.page{display:none}section.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#10243d,#0c1d32);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}.card h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}
+label{display:block;color:#b9cce1;font-size:12px;margin:9px 0 5px}input,textarea,select{width:100%;background:#07182b;border:1px solid #2a4868;border-radius:10px;color:var(--txt);padding:11px;font:inherit;outline:none}textarea{min-height:76px;resize:vertical}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.item{border:1px solid #25415f;border-radius:12px;padding:11px;margin:8px 0;background:#0a1a2d}.item strong{display:block}.item .meta{font-size:11px;color:var(--muted);margin-top:3px}.tag{display:inline-block;border:1px solid #315b7d;color:#a9d7ff;border-radius:99px;padding:2px 8px;font-size:10px;margin:3px 3px 0 0}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.quick button{text-align:left;padding:13px}.quick b{display:block}.quick span{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:#7189a4;font-size:11px;padding:18px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="brand">ONESTATE <span style="color:#55b6ff">RP</span> COMPANION<small>ANDROID FIELD ASSISTANT · LOCAL DATA</small></div><div class="status">● READY</div></header>
+<main>
+<div class="hero"><h1>ศูนย์ควบคุมผู้เล่น</h1><p>เครื่องมือช่วยจัดระเบียบข้อมูลและงาน Roleplay — ไม่เชื่อมต่อหรือแก้ไขตัวเกม</p></div>
+<div class="stats"><div class="stat"><b id="statChars">0</b><span>ตัวละคร</span></div><div class="stat"><b id="statTasks">0</b><span>งานค้าง</span></div><div class="stat"><b id="statReports">0</b><span>บันทึก RP</span></div></div>
+<nav id="tabs">
+<button class="active" data-page="home">หน้าหลัก</button><button data-page="characters">ตัวละคร</button><button data-page="shortcuts">ปุ่มลัด</button><button data-page="map">แผนที่ RP</button><button data-page="police">งานตำรวจ RP</button><button data-page="records">บันทึก</button><button data-page="settings">ตั้งค่า</button>
+</nav>
+<section class="page active" id="home">
+<div class="card"><h2>เมนูด่วน</h2><div class="quick">
+<button data-go="characters"><b>♙ ข้อมูลตัวละคร</b><span>ประวัติ ยศ หน่วยงาน</span></button>
+<button data-go="map"><b>⌖ จุดหมาย RP</b><span>บันทึกสถานที่และเส้นทาง</span></button>
+<button data-go="police"><b>▣ ศูนย์งานตำรวจ</b><span>เวร งาน และรายงาน</span></button>
+<button data-go="records"><b>▤ สมุดบันทึก</b><span>เก็บเหตุการณ์และโน้ต</span></button>
+</div></div>
+<div class="card"><h2>ปุ่มลัดที่บันทึกไว้</h2><div id="homeShortcuts"></div></div>
+<div class="card"><h2>ข้อควรรู้</h2><p class="muted small">ข้อมูลทั้งหมดเก็บไว้ในเบราว์เซอร์ของเครื่องนี้ด้วย Local Storage ไม่ได้ส่งไปยังเซิร์ฟเวอร์ OneState และไม่สามารถกดแทนผู้เล่นหรืออ่านข้อมูลภายในเกมได้</p></div>
+</section>
+<section class="page" id="characters">
+<div class="card"><h2>เพิ่ม / แก้ไขตัวละคร</h2><input type="hidden" id="charId"><div class="row"><div><label>ชื่อตัวละคร</label><input id="charName" placeholder="เช่น Hayes Algar"></div><div><label>รหัส / ID ในเกม</label><input id="charGameId" placeholder="ถ้ามี"></div></div>
+<div class="row"><div><label>หน่วยงาน</label><input id="charDept" placeholder="เช่น Metropolitan Police"></div><div><label>ยศ / ตำแหน่ง RP</label><input id="charRank" placeholder="เช่น รอง ผกก."></div></div>
+<label>ข้อมูลเพิ่มเติม</label><textarea id="charNote" placeholder="ประวัติ บทบาท หรือรายละเอียดตัวละคร"></textarea>
+<div class="actions"><button class="primary" onclick="saveChar()">บันทึกตัวละคร</button><button onclick="clearChar()">ล้างฟอร์ม</button></div></div>
+<div class="card"><h2>รายชื่อตัวละคร</h2><div id="charList"></div></div>
+</section>
+<section class="page" id="shortcuts">
+<div class="card"><h2>ตั้งค่าปุ่มลัด</h2><p class="muted small">กำหนดชื่อคำสั่ง/ข้อความที่ใช้บ่อย แล้วแตะเพื่อคัดลอกไปวางเองในเกมหรือแชต</p>
+<label>ชื่อปุ่ม</label><input id="scName" placeholder="เช่น ประกาศเข้าเวร">
+<label>ข้อความหรือคำสั่ง</label><textarea id="scText" placeholder="พิมพ์ข้อความ RP ที่ต้องการเก็บไว้"></textarea>
+<button class="primary" onclick="saveShortcut()">เพิ่มปุ่มลัด</button></div><div class="card"><h2>รายการปุ่มลัด</h2><div id="shortcutList"></div></div>
+</section>
+<section class="page" id="map">
+<div class="card"><h2>แผนที่และจุดหมาย RP</h2><p class="muted small">เก็บชื่อสถานที่ คำอธิบาย หรือพิกัดที่คุณจดจากแผนที่ในเกมได้ (ไม่ดึงแผนที่เกมอัตโนมัติ)</p>
+<label>ชื่อสถานที่</label><input id="placeName" placeholder="เช่น สถานีตำรวจกลาง">
+<label>พิกัด / คำอธิบายตำแหน่งในเกม</label><input id="placeCoords" placeholder="เช่น X: 120, Y: 45 หรือใกล้โรงพยาบาล">
+<label>รายละเอียด</label><textarea id="placeNote" placeholder="จุดสังเกต / วิธีเดินทางในเกม"></textarea>
+<button class="primary" onclick="savePlace()">บันทึกสถานที่</button></div><div class="card"><h2>สถานที่ที่บันทึก</h2><div id="placeList"></div></div></section>
+<section class="page" id="police">
+<div class="card"><h2>ศูนย์จัดการงานตำรวจ RP</h2>
+<label>หัวข้องาน</label><input id="taskTitle" placeholder="เช่น ตรวจพื้นที่ / เข้าเวร">
+<div class="row"><div><label>ผู้รับผิดชอบ</label><input id="taskOwner" placeholder="ชื่อเจ้าหน้าที่"></div><div><label>สถานะ</label><select id="taskStatus"><option>รอดำเนินการ</option><option>กำลังดำเนินการ</option><option>เสร็จสิ้น</option></select></div></div>
+<label>รายละเอียดงาน</label><textarea id="taskNote" placeholder="รายละเอียดสำหรับกิจกรรม Roleplay"></textarea><button class="primary" onclick="saveTask()">เพิ่มงาน</button></div>
+<div class="card"><h2>ตารางงาน / เวร RP</h2><div id="taskList"></div></div>
+<div class="card"><h2>บันทึกรายงานเหตุการณ์ RP</h2>
+<label>หัวข้อรายงาน</label><input id="reportTitle" placeholder="เช่น รายงานเหตุการณ์ประจำเวร">
+<label>รายละเอียด</label><textarea id="reportBody" placeholder="บันทึกเฉพาะเหตุการณ์สมมติภายในเกม"></textarea><button class="primary" onclick="saveReport()">บันทึกรายงาน</button><div id="reportList"></div></div>
+</section>
+<section class="page" id="records">
+<div class="card"><h2>สมุดบันทึกส่วนตัว</h2><label>หัวข้อ</label><input id="noteTitle" placeholder="หัวข้อบันทึก"><label>เนื้อหา</label><textarea id="noteBody" placeholder="จดข้อมูลที่ต้องการจำ"></textarea><button class="primary" onclick="saveNote()">บันทึกโน้ต</button><div id="noteList"></div></div>
+<div class="card"><h2>สำรอง / กู้คืนข้อมูล</h2><p class="muted small">ส่งออกเป็นไฟล์ JSON เพื่อเก็บสำรอง หรือเลือกไฟล์ JSON ที่เคยส่งออกเพื่อนำกลับมาใช้</p><div class="actions"><button class="primary" onclick="exportData()">ส่งออกข้อมูล</button><label class="btn" style="margin:0">นำเข้า JSON<input type="file" accept="application/json,.json" style="display:none" onchange="importData(event)"></label></div></div>
+</section>
+<section class="page" id="settings">
+<div class="card"><h2>ตั้งค่าแอป</h2><label>ชื่อผู้ใช้งาน / Callsign</label><input id="settingCallsign" placeholder="เช่น OIL-01"><button class="primary" onclick="saveSettings()">บันทึกการตั้งค่า</button></div>
+<div class="card"><h2>จัดการข้อมูล</h2><p class="muted small">การล้างข้อมูลจะลบตัวละคร ปุ่มลัด สถานที่ งาน และบันทึกทั้งหมดจากเบราว์เซอร์นี้</p><button class="danger" onclick="clearAll()">ล้างข้อมูลทั้งหมด</button></div>
+</section>
+<footer>ONESTATE RP COMPANION · เวอร์ชัน 1.0 · ไม่ใช่โปรโกงและไม่ควบคุมเกม</footer>
+</main>
+<script>
+const KEY='onestate_rp_companion_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"characters":[],"shortcuts":[],"places":[],"tasks":[],"reports":[],"notes":[],"settings":{}}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function render(){
+statChars.textContent=db.characters.length;statTasks.textContent=db.tasks.filter(x=>x.status!=='เสร็จสิ้น').length;statReports.textContent=db.reports.length;
+charList.innerHTML=db.characters.length?db.characters.map(x=>`<div class="item"><strong>${esc(x.name)}</strong><div class="meta">${esc(x.gameId)} · ${esc(x.dept)} · ${esc(x.rank)}</div><p class="small">${esc(x.note)}</p><div class="actions"><button onclick="editChar('${x.id}')">แก้ไข</button><button class="danger" onclick="del('characters','${x.id}')">ลบ</button></div></div>`).join(''):'<div class="empty">ยังไม่มีตัวละคร</div>';
+shortcutList.innerHTML=db.shortcuts.length?db.shortcuts.map(x=>`<div class="item"><strong>${esc(x.name)}</strong><p class="small">${esc(x.text)}</p><div class="actions"><button class="primary" onclick="copyText('${x.id}')">คัดลอก</button><button class="danger" onclick="del('shortcuts','${x.id}')">ลบ</button></div></div>`).join(''):'<div class="empty">ยังไม่มีปุ่มลัด</div>';
+homeShortcuts.innerHTML=db.shortcuts.length?db.shortcuts.slice(0,4).map(x=>`<button style="margin:3px" onclick="copyText('${x.id}')">${esc(x.name)} · คัดลอก</button>`).join(''):'<div class="empty">เพิ่มปุ่มลัดได้ในเมนูปุ่มลัด</div>';
+placeList.innerHTML=db.places.length?db.places.map(x=>`<div class="item"><strong>⌖ ${esc(x.name)}</strong><div class="meta">${esc(x.coords)}</div><p class="small">${esc(x.note)}</p><button class="danger" onclick="del('places','${x.id}')">ลบ</button></div>`).join(''):'<div class="empty">ยังไม่มีสถานที่</div>';
+taskList.innerHTML=db.tasks.length?db.tasks.map(x=>`<div class="item"><strong>${esc(x.title)}</strong><div class="meta">ผู้รับผิดชอบ: ${esc(x.owner)} · <span class="tag">${esc(x.status)}</span></div><p class="small">${esc(x.note)}</p><div class="actions"><button onclick="cycleTask('${x.id}')">เปลี่ยนสถานะ</button><button class="danger" onclick="del('tasks','${x.id}')">ลบ</button></div></div>`).join(''):'<div class="empty">ยังไม่มีงาน</div>';
+reportList.innerHTML=db.reports.slice().reverse().map(x=>`<div class="item"><strong>${esc(x.title)}</strong><div class="meta">${esc(x.date)}</div><p class="small">${esc(x.body)}</p><button class="danger" onclick="del('reports','${x.id}')">ลบรายงาน</button></div>`).join('');
+noteList.innerHTML=db.notes.slice().reverse().map(x=>`<div class="item"><strong>${esc(x.title)}</strong><div class="meta">${esc(x.date)}</div><p class="small">${esc(x.body)}</p><button class="danger" onclick="del('notes','${x.id}')">ลบ</button></div>`).join('');
+settingCallsign.value=db.settings.callsign||'';
+}
+function saveChar(){let name=charName.value.trim();if(!name)return alert('กรุณาใส่ชื่อตัวละคร');let x={id:charId.value||id(),name,gameId:charGameId.value,dept:charDept.value,rank:charRank.value,note:charNote.value};let i=db.characters.findIndex(a=>a.id===x.id);if(i<0)db.characters.push(x);else db.characters[i]=x;clearChar();persist()}
+function clearChar(){['charId','charName','charGameId','charDept','charRank','charNote'].forEach(k=>document.getElementById(k).value='')}
+function editChar(i){let x=db.characters.find(a=>a.id===i);charId.value=x.id;charName.value=x.name;charGameId.value=x.gameId;charDept.value=x.dept;charRank.value=x.rank;charNote.value=x.note;go('characters')}
+function saveShortcut(){if(!scName.value.trim()||!scText.value.trim())return alert('กรุณากรอกชื่อและข้อความ');db.shortcuts.push({id:id(),name:scName.value,text:scText.value});scName.value=scText.value='';persist()}
+function copyText(i){let x=db.shortcuts.find(a=>a.id===i);if(x)navigator.clipboard?.writeText(x.text).then(()=>alert('คัดลอกแล้ว นำไปวางเองได้เลย')).catch(()=>prompt('คัดลอกข้อความนี้',x.text))}
+function savePlace(){if(!placeName.value.trim())return alert('กรุณาใส่ชื่อสถานที่');db.places.push({id:id(),name:placeName.value,coords:placeCoords.value,note:placeNote.value});placeName.value=placeCoords.value=placeNote.value='';persist()}
+function saveTask(){if(!taskTitle.value.trim())return alert('กรุณาใส่หัวข้องาน');db.tasks.push({id:id(),title:taskTitle.value,owner:taskOwner.value,status:taskStatus.value,note:taskNote.value});taskTitle.value=taskOwner.value=taskNote.value='';persist()}
+function cycleTask(i){let x=db.tasks.find(a=>a.id===i),s=['รอดำเนินการ','กำลังดำเนินการ','เสร็จสิ้น'];x.status=s[(s.indexOf(x.status)+1)%3];persist()}
+function saveReport(){if(!reportTitle.value.trim())return alert('กรุณาใส่หัวข้อรายงาน');db.reports.push({id:id(),title:reportTitle.value,body:reportBody.value,date:new Date().toLocaleString('th-TH')});reportTitle.value=reportBody.value='';persist()}
+function saveNote(){if(!noteTitle.value.trim())return alert('กรุณาใส่หัวข้อ');db.notes.push({id:id(),title:noteTitle.value,body:noteBody.value,date:new Date().toLocaleString('th-TH')});noteTitle.value=noteBody.value='';persist()}
+function del(group,i){if(confirm('ยืนยันการลบรายการนี้?')){db[group]=db[group].filter(x=>x.id!==i);persist()}}
+function saveSettings(){db.settings.callsign=settingCallsign.value;persist();alert('บันทึกการตั้งค่าแล้ว')}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='onestate-rp-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!confirm('นำเข้าข้อมูลและแทนที่ข้อมูลปัจจุบัน?'))return;db={characters:[],shortcuts:[],places:[],tasks:[],reports:[],notes:[],settings:{},...x};persist();alert('นำเข้าข้อมูลแล้ว')}catch{alert('ไฟล์ JSON ไม่ถูกต้อง')}};r.readAsText(f)}
+function clearAll(){if(confirm('ยืนยันลบข้อมูลทั้งหมด? การกระทำนี้ย้อนกลับไม่ได้')){db={characters:[],shortcuts:[],places:[],tasks:[],reports:[],notes:[],settings:{}};persist()}}
+render();
+</script>
+</body></html>
